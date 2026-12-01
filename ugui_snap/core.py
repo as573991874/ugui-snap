@@ -140,6 +140,7 @@ class Project:
         self.scripts = _Index(self, "guid_scripts", ("Assets", "Library/PackageCache", "Packages"), ".cs.meta")
         self.pngs = _Index(self, "png_by_name", ("Assets",), ".png", by_name=True)
         self.report = set()
+        self.unknown = {}  # custom components that were skipped: name -> count
 
     def script_name(self, guid):
         if guid in BUILTIN_SCRIPTS:
@@ -1043,7 +1044,7 @@ def _walk(project, p, n, alpha, parent, clip, use_group_alpha):
         elif name == "Text":
             draw_text(project, p, n, cd, alpha, clip)
         elif name not in SILENT:
-            project.report.add(f"{n.path()}: component {name} is not drawn")
+            project.unknown[name] = project.unknown.get(name, 0) + 1
     child_clip = clip
     if mask is not None or n.comp("RectMask2D") is not None:
         child_clip = _intersect(clip, _world_rect(n))
@@ -1079,6 +1080,9 @@ def render(prefab, out=None, size=(1080, 1920), background=(0, 0, 0, 255), fixtu
     auto_layout(project, root)
     painter = Painter(W, H, tuple(background), supersample)
     _walk(project, painter, root, 1.0, None, None, use_canvas_group_alpha)
+    if project.unknown:
+        project.report.add("components not drawn (custom scripts are assumed to be non-visual): " +
+                           ", ".join(f"{k} x{v}" for k, v in sorted(project.unknown.items())))
     img = painter.canvas.resize((W, H), Image.LANCZOS).convert("RGBA")
     if out:
         img.convert("RGB").save(out)
