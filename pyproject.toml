@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ugui-snap"
+version = "0.1.0"
+description = "Render Unity uGUI prefabs to PNG without opening Unity - fast previews, visual diffs and AI-agent friendly UI iteration."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.8"
+dependencies = ["Pillow>=10.1", "PyYAML>=5.4"]
+keywords = ["unity", "ugui", "prefab", "unity-ui", "headless", "screenshot", "visual-regression", "render", "ai-agent"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Topic :: Games/Entertainment",
+  "Topic :: Multimedia :: Graphics",
+  "Topic :: Software Development :: Testing",
+]
+
+[project.urls]
+Homepage = "https://github.com/as573991874/ugui-snap"
+Issues = "https://github.com/as573991874/ugui-snap/issues"
+
+[project.scripts]
+ugui-snap = "ugui_snap.cli:main"
+
+[tool.setuptools]
+packages = ["ugui_snap"]

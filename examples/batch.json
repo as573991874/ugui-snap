@@ -1,0 +1,9 @@
+{
+  "size": "750x1334",
+  "bg": "#3B5B7A",
+  "cases": [
+    {"name": "RewardPopup", "prefab": "demo-project/Assets/UI/Prefabs/RewardPopup.prefab"},
+    {"name": "RewardPopup-claimed", "prefab": "demo-project/Assets/UI/Prefabs/RewardPopup.prefab", "fixture": "fixtures/reward_popup_claimed.json", "reference": "../docs/demo.png"},
+    {"name": "ItemCard", "prefab": "demo-project/Assets/UI/Prefabs/ItemCard.prefab"}
+  ]
+}

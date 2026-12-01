@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+# ugui-snap caches its asset index inside the Unity project's Library folder
+examples/demo-project/Library/
+out/

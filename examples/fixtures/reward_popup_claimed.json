@@ -1,0 +1,13 @@
+{
+  "note": "Preview data: the same prefab after the player claimed today's reward. Rows are cloned like an editor preview script would do at runtime.",
+  "ops": [
+    {"op": "clone", "path": "Panel/TaskView/Content/Task4", "names": ["Task5", "Task6"]},
+    {"op": "text", "path": "Panel/TaskView/Content/Task5/Label", "value": "Upgrade a hero"},
+    {"op": "text", "path": "Panel/TaskView/Content/Task6/Label", "value": "Join a guild"},
+    {"op": "active", "path": "Panel/TaskView/Content/Task3/Check", "value": true},
+    {"op": "text", "path": "Panel/BtnClaim/Text", "value": "Claimed"},
+    {"op": "active", "path": "Panel/BtnClaim/RedDot", "value": false},
+    {"op": "color", "path": "Panel/BtnClaim", "value": "B8B8B8"},
+    {"op": "active", "path": "Panel/NewTag", "value": false}
+  ]
+}
